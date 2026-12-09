@@ -1,0 +1,19 @@
+diff --git a/server/handle-dot-dir.js b/server/handle-dot-dir.js
+index 3d3a1b951f5cf623282b3382e131dcd1424d6280..e203a0194c352d9024dcde41aef75f6a09abfecb 100644
+--- a/server/handle-dot-dir.js
++++ b/server/handle-dot-dir.js
+@@ -1,4 +1,4 @@
+-import {join} from 'node:path';
++import {isAbsolute, join} from 'node:path';
+ 
+ export const handleDotFolder = (root, cwd) => {
+     if (root.startsWith('./')) {
+@@ -9,7 +9,7 @@ export const handleDotFolder = (root, cwd) => {
+     if (root === '.')
+         return cwd;
+     
+-    if (root.startsWith('/'))
++    if (isAbsolute(root))
+         return root;
+     
+     return join(cwd, root);
