@@ -12,8 +12,27 @@
   "entry": "/",
   "backend": {
     "entry": "server.js",
-    "files": ["node_modules"]
+    "files": ["node_modules", "src/actions.js"]
   },
+  "actions": [
+    {
+      "name": "list_directory",
+      "description": "List entries in a directory inside Cloud Commander. Use / for the root or an absolute app path such as /notes.",
+      "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"], "additionalProperties": false},
+      "annotations": {"readOnly": true}
+    },
+    {
+      "name": "create_directory",
+      "description": "Create a folder at an absolute path inside Cloud Commander. For example, /notes creates a folder in the app root.",
+      "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"], "additionalProperties": false}
+    },
+    {
+      "name": "save_text",
+      "description": "Replace all text in an existing file inside Cloud Commander. Provide the absolute app path and the complete replacement text.",
+      "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}, "text": {"type": "string"}}, "required": ["path", "text"], "additionalProperties": false},
+      "annotations": {"destructive": true}
+    }
+  ],
   // capabilities: the system features the app uses. "fs": true gives the app's private folder and the folders the user
   // picks for it; name public places in fs.roots, and declaring one is what gives the app access to it:
   // "fs": { "roots": ["documents"] }
